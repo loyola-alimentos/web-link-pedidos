@@ -12,14 +12,9 @@ services:
     envVars:
       - key: JWT_SECRET
         generateValue: true
-      # O front será permitido no CORS automaticamente (pode complementar depois)
       - key: ALLOWED_ORIGINS
-        fromService:
-          name: loyola-portal-web
-          type: web
-          property: url
-      # <<< Configure no painel do Render depois >>>
-      - key: ORACLE_DSN      # ex: host:1521/servico  (se usar oracledb thin com DSN separado)
+        value: "https://loyola-portal-web.onrender.com"
+      - key: ORACLE_DSN
         sync: false
       - key: ORACLE_USER
         sync: false
@@ -36,9 +31,5 @@ services:
     startCommand: npm run start
     autoDeploy: true
     envVars:
-      # O front descobre o endereço do backend sozinho
       - key: NEXT_PUBLIC_API_BASE
-        fromService:
-          name: loyola-portal-api
-          type: web
-          property: url
+        value: "https://loyola-portal-api.onrender.com"
